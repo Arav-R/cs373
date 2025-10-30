@@ -13,6 +13,13 @@ export default function App() {
   const [currentPage, setCurrentPage] = useState<Page>('login');
   const [userEmail, setUserEmail] = useState('');
 
+  const navItems: Array<{ page: Page; label: string }> = [
+    { page: 'dashboard', label: 'Dashboard' },
+    { page: 'exchange', label: 'Exchange' },
+    { page: 'transactions', label: 'Transactions' },
+    { page: 'account', label: 'Account' },
+  ];
+
   const handleLogin = (email: string) => {
     setUserEmail(email);
     setCurrentPage('dashboard');
@@ -44,34 +51,23 @@ export default function App() {
           </div>
 
           <nav className="flex items-center gap-2">
-            <Button
-              variant={currentPage === 'dashboard' ? 'default' : 'outline'}
-              onClick={() => setCurrentPage('dashboard')}
-              className={currentPage === 'dashboard' ? 'bg-white border-2 border-black' : 'bg-white border border-gray-300'}
-            >
-              Dashboard
-            </Button>
-            <Button
-              variant={currentPage === 'exchange' ? 'default' : 'outline'}
-              onClick={() => setCurrentPage('exchange')}
-              className={currentPage === 'exchange' ? 'bg-white border-2 border-black' : 'bg-white border border-gray-300'}
-            >
-              Exchange
-            </Button>
-            <Button
-              variant={currentPage === 'transactions' ? 'default' : 'outline'}
-              onClick={() => setCurrentPage('transactions')}
-              className={currentPage === 'transactions' ? 'bg-white border-2 border-black' : 'bg-white border border-gray-300'}
-            >
-              Transactions
-            </Button>
-            <Button
-              variant={currentPage === 'account' ? 'default' : 'outline'}
-              onClick={() => setCurrentPage('account')}
-              className={currentPage === 'account' ? 'bg-white border-2 border-black' : 'bg-white border border-gray-300'}
-            >
-              Account
-            </Button>
+            {navItems.map(({ page, label }) => {
+              const isActive = currentPage === page;
+              const buttonClass = isActive
+                ? 'bg-white border-2 border-black text-gray-900 hover:bg-white hover:text-gray-900'
+                : 'bg-white border border-gray-300';
+
+              return (
+                <Button
+                  key={page}
+                  variant={isActive ? 'default' : 'outline'}
+                  onClick={() => setCurrentPage(page)}
+                  className={buttonClass}
+                >
+                  {label}
+                </Button>
+              );
+            })}
           </nav>
 
           <Button
